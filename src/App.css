@@ -1,0 +1,796 @@
+/* Multi-Calendar System - Modern CSS Styles */
+
+/* Base Styles & Variables */
+:root {
+  --color-blue-gradient: linear-gradient(to right, #3b82f6, #06b6d4);
+  --color-emerald-gradient: linear-gradient(to right, #10b981, #14b8a6);
+  --color-orange-gradient: linear-gradient(to right, #f97316, #ef4444);
+  --color-indigo-gradient: linear-gradient(to right, #4f46e5, #7c3aed, #ec4899);
+  --color-purple-gradient: linear-gradient(to right, #8b5cf6, #a855f7);
+  
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  
+  --border-radius-lg: 0.5rem;
+  --border-radius-xl: 0.75rem;
+  --border-radius-2xl: 1rem;
+  --border-radius-3xl: 1.5rem;
+  
+  --transition-all: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base Layout */
+.calendar-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0e7ff, #faf5ff, #fce7f3);
+  padding: 1rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+
+.calendar-wrapper {
+  max-width: 112rem;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+/* Animated Background Elements */
+.bg-animated-orb {
+  position: absolute;
+  width: 20rem;
+  height: 20rem;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+.bg-orb-1 {
+  top: -10rem;
+  right: -10rem;
+  background: linear-gradient(to right, rgba(59, 130, 246, 0.2), rgba(147, 51, 234, 0.2));
+}
+
+.bg-orb-2 {
+  bottom: -10rem;
+  left: -10rem;
+  background: linear-gradient(to right, rgba(236, 72, 153, 0.2), rgba(249, 115, 22, 0.2));
+  animation-delay: 2s;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+/* Header Styles */
+.main-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.main-title {
+  font-size: 3.75rem;
+  font-weight: 700;
+  background: var(--color-indigo-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 1rem;
+  animation: slideInFromTop 1s ease-out;
+}
+
+.main-subtitle {
+  font-size: 1.25rem;
+  color: #6b7280;
+  animation: slideInFromTop 1s ease-out 0.2s both;
+}
+
+/* Today Info Card */
+.today-info-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  border-radius: var(--border-radius-3xl);
+  box-shadow: var(--shadow-2xl);
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin-bottom: 2rem;
+}
+
+.today-info-header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.today-info-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.today-info-title h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.clock-icon {
+  color: #2563eb;
+  animation: spin 60s linear infinite;
+}
+
+.today-info-time {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.today-calendars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.today-calendar-card {
+  border-radius: var(--border-radius-2xl);
+  padding: 1rem;
+  color: white;
+  transform: translateY(0);
+  transition: var(--transition-all);
+}
+
+.today-calendar-card:hover {
+  transform: translateY(-4px) scale(1.05);
+}
+
+.today-calendar-card.gregorian {
+  background: var(--color-blue-gradient);
+}
+
+.today-calendar-card.hijri {
+  background: var(--color-emerald-gradient);
+}
+
+.today-calendar-card.nanakshahi {
+  background: var(--color-orange-gradient);
+}
+
+.today-calendar-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.today-calendar-name {
+  font-weight: 600;
+}
+
+.today-calendar-date {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* Calendar Type Buttons */
+.calendar-buttons-container {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.calendar-button {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--border-radius-2xl);
+  padding: 1.5rem;
+  transition: var(--transition-slow);
+  transform: translateY(0) scale(1);
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+.calendar-button:hover {
+  transform: translateY(-8px) scale(1.05);
+}
+
+.calendar-button.active {
+  transform: translateY(-4px) scale(1.05);
+  color: white;
+  box-shadow: var(--shadow-2xl);
+}
+
+.calendar-button.inactive {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  color: #374151;
+  box-shadow: var(--shadow-lg);
+}
+
+.calendar-button.inactive:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.calendar-button.english.active {
+  background: var(--color-blue-gradient);
+}
+
+.calendar-button.islamic.active {
+  background: var(--color-emerald-gradient);
+}
+
+.calendar-button.punjabi.active {
+  background: var(--color-orange-gradient);
+}
+
+.calendar-button-bg-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.calendar-button:hover .calendar-button-bg-overlay {
+  opacity: 0.2;
+}
+
+.calendar-button-bg-overlay.english {
+  background: var(--color-blue-gradient);
+}
+
+.calendar-button-bg-overlay.islamic {
+  background: var(--color-emerald-gradient);
+}
+
+.calendar-button-bg-overlay.punjabi {
+  background: var(--color-orange-gradient);
+}
+
+.calendar-button-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+}
+
+.calendar-button-icon-wrapper {
+  margin-bottom: 0.75rem;
+  display: flex;
+  justify-content: center;
+}
+
+.calendar-button-icon {
+  padding: 0.75rem;
+  border-radius: 50%;
+  transition: var(--transition-all);
+}
+
+.calendar-button.active .calendar-button-icon {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.calendar-button.inactive .calendar-button-icon {
+  background: #f3f4f6;
+}
+
+.calendar-button.inactive:hover .calendar-button-icon {
+  background: #e5e7eb;
+  transform: scale(1.1);
+}
+
+.calendar-button-icon svg {
+  transition: transform 0.3s ease;
+}
+
+.calendar-button:hover .calendar-button-icon svg {
+  transform: rotate(12deg);
+}
+
+.calendar-button-name {
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.calendar-button-type {
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+/* Navigation Controls */
+.navigation-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.nav-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  color: #374151;
+  border-radius: var(--border-radius-2xl);
+  box-shadow: var(--shadow-lg);
+  transition: var(--transition-all);
+  cursor: pointer;
+  border: none;
+  font-weight: 600;
+  transform: translateY(0) scale(1);
+}
+
+.nav-button:hover {
+  background: rgba(255, 255, 255, 1);
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-4px) scale(1.05);
+}
+
+.nav-button.prev:hover svg {
+  transform: translateX(-4px);
+}
+
+.nav-button.next:hover svg {
+  transform: translateX(4px);
+}
+
+.nav-button svg {
+  transition: transform 0.3s ease;
+}
+
+.current-month-display {
+  padding: 0.75rem 2rem;
+  border-radius: var(--border-radius-2xl);
+  color: white;
+  box-shadow: var(--shadow-lg);
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.current-month-display.english {
+  background: var(--color-blue-gradient);
+}
+
+.current-month-display.islamic {
+  background: var(--color-emerald-gradient);
+}
+
+.current-month-display.punjabi {
+  background: var(--color-orange-gradient);
+}
+
+/* Calendar Grid */
+.calendar-grid-container {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  border-radius: var(--border-radius-3xl);
+  box-shadow: var(--shadow-2xl);
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin-bottom: 2rem;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.calendar-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.calendar-title-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--border-radius-2xl);
+  color: white;
+  box-shadow: var(--shadow-lg);
+}
+
+.calendar-title-badge.english {
+  background: var(--color-blue-gradient);
+}
+
+.calendar-title-badge.islamic {
+  background: var(--color-emerald-gradient);
+}
+
+.calendar-title-badge.punjabi {
+  background: var(--color-orange-gradient);
+}
+
+.calendar-title-emoji {
+  font-size: 1.875rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.calendar-title-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #6b7280;
+  padding: 0.75rem;
+  transition: var(--transition-all);
+}
+
+.calendar-weekday:hover {
+  color: #1f2937;
+}
+
+.calendar-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}
+
+.calendar-day {
+  height: 3rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--border-radius-xl);
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: var(--transition-all);
+  cursor: pointer;
+  border: none;
+  transform: translateY(0) scale(1);
+}
+
+.calendar-day:hover {
+  transform: translateY(-4px) scale(1.1);
+}
+
+.calendar-day.selected {
+  color: white;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px) scale(1.1);
+}
+
+.calendar-day.selected.english {
+  background: var(--color-blue-gradient);
+}
+
+.calendar-day.selected.islamic {
+  background: var(--color-emerald-gradient);
+}
+
+.calendar-day.selected.punjabi {
+  background: var(--color-orange-gradient);
+}
+
+.calendar-day.today {
+  background: #ef4444;
+  color: white;
+  box-shadow: var(--shadow-lg);
+  animation: pulse 2s ease-in-out infinite;
+  border: 4px solid rgba(239, 68, 68, 0.3);
+}
+
+.calendar-day.normal {
+  background: rgba(249, 250, 251, 0.7);
+  color: #374151;
+}
+
+.calendar-day.normal:hover {
+  background: white;
+  box-shadow: var(--shadow-lg);
+}
+
+.calendar-day-number {
+  transition: transform 0.2s ease;
+}
+
+.calendar-day:hover .calendar-day-number {
+  transform: scale(1.1);
+}
+
+/* Date Detail Card */
+.date-detail-container {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  border-radius: var(--border-radius-3xl);
+  box-shadow: var(--shadow-2xl);
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: slideInFromBottom 0.5s ease-out;
+}
+
+.date-detail-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.selected-date-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  border-radius: var(--border-radius-2xl);
+  color: white;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.3s ease;
+}
+
+.selected-date-badge:hover {
+  transform: scale(1.05);
+}
+
+.selected-date-emoji {
+  font-size: 2.5rem;
+  animation: bounce 1s ease-in-out infinite;
+}
+
+.selected-date-text h3 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.selected-date-text p {
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+
+.conversions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.conversion-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--border-radius-2xl);
+  padding: 1.5rem;
+  color: white;
+  box-shadow: var(--shadow-lg);
+  transition: var(--transition-slow);
+  transform: translateY(0) scale(1);
+}
+
+.conversion-card:hover {
+  box-shadow: var(--shadow-2xl);
+  transform: translateY(-8px) scale(1.05);
+}
+
+.conversion-card.english {
+  background: var(--color-blue-gradient);
+}
+
+.conversion-card.islamic {
+  background: var(--color-emerald-gradient);
+}
+
+.conversion-card.punjabi {
+  background: var(--color-orange-gradient);
+}
+
+.conversion-card-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--border-radius-2xl);
+  transform: rotate(12deg) scale(1.5);
+  transition: transform 0.7s ease;
+}
+
+.conversion-card:hover .conversion-card-bg-pattern {
+  transform: rotate(45deg) scale(1.5);
+}
+
+.conversion-card-content {
+  position: relative;
+  z-index: 10;
+}
+
+.conversion-card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.conversion-card-icon {
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: var(--border-radius-lg);
+  margin-right: 0.75rem;
+  transition: transform 0.3s ease;
+}
+
+.conversion-card:hover .conversion-card-icon {
+  transform: scale(1.1);
+}
+
+.conversion-card-icon svg {
+  transition: transform 0.3s ease;
+}
+
+.conversion-card:hover .conversion-card-icon svg {
+  transform: rotate(12deg);
+}
+
+.conversion-card-name {
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.conversion-card-date {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.conversion-card-note {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.875rem;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  margin-top: 3rem;
+  color: #6b7280;
+}
+
+.footer-main {
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.footer-note {
+  font-size: 0.875rem;
+}
+
+/* Animations */
+@keyframes slideInFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main-title {
+    font-size: 2.5rem;
+  }
+  
+  .main-subtitle {
+    font-size: 1rem;
+  }
+  
+  .calendar-buttons-container {
+    gap: 1rem;
+  }
+  
+  .calendar-button {
+    padding: 1rem;
+  }
+  
+  .navigation-container {
+    gap: 1rem;
+  }
+  
+  .calendar-grid-container {
+    padding: 1rem;
+  }
+  
+  .date-detail-container {
+    padding: 1rem;
+  }
+  
+  .conversions-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .today-calendars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 2rem;
+  }
+  
+  .calendar-button-name {
+    font-size: 1rem;
+  }
+  
+  .calendar-title-text {
+    font-size: 1.25rem;
+  }
+  
+  .selected-date-text h3 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Animation delays for staggered effects */
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+.animate-delay-500 { animation-delay: 500ms; }
+
+/* Utility classes */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.gradient-text {
+  background: var(--color-indigo-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
