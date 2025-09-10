@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/React-Calendar-/static/css/main.477886f4.css",
+    "main.js": "/React-Calendar-/static/js/main.c785b189.js",
+    "static/js/453.7dad0a55.chunk.js": "/React-Calendar-/static/js/453.7dad0a55.chunk.js",
+    "index.html": "/React-Calendar-/index.html",
+    "main.477886f4.css.map": "/React-Calendar-/static/css/main.477886f4.css.map",
+    "main.c785b189.js.map": "/React-Calendar-/static/js/main.c785b189.js.map",
+    "453.7dad0a55.chunk.js.map": "/React-Calendar-/static/js/453.7dad0a55.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.477886f4.css",
+    "static/js/main.c785b189.js"
+  ]
+}
